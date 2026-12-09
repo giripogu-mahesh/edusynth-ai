@@ -1,0 +1,28 @@
+# Exclude local environment files
+.env
+.env.example
+
+# Exclude virtual environments
+.venv/
+venv/
+env/
+
+# Exclude python cache files
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# Exclude IDE and build artifacts
+.git/
+.gitignore
+.vscode/
+.idea/
+.gemini/
+
+# Exclude temporary and local test databases/scripts
+*.sqlite
+test_*.py
+migration*.sql
+schema.sql
+database_setup_guide.md

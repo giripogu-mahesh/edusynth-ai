@@ -1,0 +1,32 @@
+# Virtual environments (Python)
+.venv/
+venv/
+env/
+ENV/
+
+# Sensitive environment variables
+.env*
+!.env.example
+backend/.env
+.env
+.env.local
+.env.*.local
+
+# Python cache and compiled files
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# Node.js dependencies (Frontend)
+**/node_modules/
+
+# Production build outputs
+frontend/dist/
+
+# IDE and OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.sqlite
