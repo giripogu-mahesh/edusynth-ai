@@ -1,6 +1,37 @@
-# EduSynth AI
+# EduSynth AI | From PDF to interactive course
 
-EduSynth AI turns PDF learning materials into structured courses with modules, lessons, quizzes, and document-grounded AI assistance.
+Upload a PDF to generate lessons and quizzes, ask questions about the source material and track your progress. The React interface talks to a FastAPI backend backed by Supabase.
+
+## How a question reaches the tutor
+
+```mermaid
+flowchart TD
+  A["PDF upload"] --> B["Extract text or use OCR"]
+  B --> C["Generate lessons and quizzes"]
+  B --> D["Store course passages and embeddings"]
+  E["Student question"] --> F["Embed with FastEmbed"]
+  D --> G["Rank passages within this course"]
+  F --> G
+  G --> H["Up to five passages"]
+  H --> I["Generate tutor response"]
+  C --> J["Course dashboard"]
+  I --> J
+```
+
+The [retrieval service](backend/app/services/rag_service.py) embeds the query locally and computes cosine similarity in Python against the selected course’s chunks. The [chat endpoint](backend/main.py) requests up to five results. Similarity identifies candidates, so check the answer against the PDF when accuracy matters.
+
+| Task | Implementation |
+| --- | --- |
+| Extract text from uploaded pages | [PDF service](backend/app/services/pdf_service.py) |
+| Generate course content | [AI service](backend/app/services/ai_service.py) |
+| Save lessons, quiz attempts and progress | [Database schema](backend/schema.sql) |
+
+## Try a small course
+
+1. Complete the [database setup](#database) and start both [local services](#local-development). Use a sample PDF suitable for processing by the configured services.
+2. Check [API health](http://localhost:8000/health), then open the URL printed by Vite.
+3. Upload a short PDF containing a distinctive definition. Ask the tutor to explain it and compare the answer with the source paragraph.
+4. Complete a lesson and submit a quiz. Reload the course and check that the progress and attempt are still visible.
 
 ## Stack
 
